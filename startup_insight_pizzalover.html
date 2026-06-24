@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>창업 인사이트 노트</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #F7F6F2; --surface: #FFFFFF; --border: #E4E2DA;
+    --text-primary: #1A1917; --text-secondary: #6B6A65; --text-tertiary: #A8A7A2;
+    --accent: #4C3EE8; --accent-light: #EEEDfe; --accent-mid: #7F77DD;
+    --green: #2D7A4F; --green-light: #EAF3DE;
+    --red: #A32D2D; --red-light: #FCEBEB;
+    --font: 'Noto Sans KR', sans-serif; --mono: 'DM Mono', monospace;
+  }
+  body { font-family: var(--font); background: var(--bg); color: var(--text-primary); min-height: 100vh; line-height: 1.6; }
+  .shell { max-width: 960px; margin: 0 auto; padding: 0 24px 80px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; max-width: 960px; margin: 0 auto; border-bottom: 1px solid var(--border); margin-bottom: 40px; flex-wrap: wrap; gap: 12px; }
+  .nav-logo { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+  .nav-logo span { color: var(--accent); }
+  .nav-tabs { display: flex; gap: 4px; }
+  .nav-tab { font-size: 13px; font-family: var(--font); padding: 6px 14px; border-radius: 20px; border: 1px solid transparent; background: transparent; cursor: pointer; color: var(--text-secondary); transition: all 0.15s; }
+  .nav-tab:hover { background: var(--surface); color: var(--text-primary); }
+  .nav-tab.active { background: var(--accent); color: #fff; }
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 40px; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 20px 16px; }
+  .stat-label { font-size: 12px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+  .stat-num { font-size: 36px; font-weight: 700; letter-spacing: -1px; color: var(--text-primary); font-family: var(--mono); }
+  .stat-sub { font-size: 12px; color: var(--text-tertiary); margin-top: 4px; }
+  .progress-track { height: 4px; background: var(--border); border-radius: 4px; margin-top: 10px; }
+  .progress-fill { height: 4px; border-radius: 4px; background: var(--accent); transition: width 0.5s; }
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .section-title { font-size: 13px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-tertiary); }
+  .add-btn { font-size: 13px; font-family: var(--font); padding: 8px 18px; border-radius: 20px; border: none; background: var(--accent); color: #fff; cursor: pointer; font-weight: 500; }
+  .add-btn:hover { opacity: 0.85; }
+  .insight-list { display: flex; flex-direction: column; gap: 12px; }
+  .insight-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px; transition: border-color 0.15s; }
+  .insight-card:hover { border-color: var(--accent-mid); }
+  .card-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .badge-num { font-size: 11px; font-weight: 700; font-family: var(--mono); background: var(--accent-light); color: var(--accent); padding: 2px 8px; border-radius: 6px; }
+  .badge-date { font-size: 12px; color: var(--text-tertiary); }
+  .badge-source { font-size: 11px; padding: 2px 8px; border-radius: 6px; background: var(--green-light); color: var(--green); }
+  .card-title { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+  .card-summary { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 12px; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; padding: 3px 10px; border-radius: 20px; border: 1px solid var(--border); color: var(--text-secondary); background: var(--bg); }
+  .card-actions { display: flex; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .btn-edit { font-size: 12px; font-family: var(--font); padding: 5px 14px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; }
+  .btn-edit:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .btn-del { font-size: 12px; font-family: var(--font); padding: 5px 14px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text-tertiary); cursor: pointer; transition: all 0.15s; }
+  .btn-del:hover { border-color: var(--red); color: var(--red); background: var(--red-light); }
+  .kp-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 0 16px 16px 0; padding: 20px 24px; margin-bottom: 12px; }
+  .kp-title { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+  .kp-body { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+  .kp-foot { font-size: 12px; color: var(--text-tertiary); margin-top: 10px; }
+  .kp-actions { display: flex; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag-cloud-item { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border); color: var(--text-secondary); background: var(--surface); transition: all 0.15s; }
+  .tag-cloud-item:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .tag-count { font-size: 11px; font-family: var(--mono); color: var(--text-tertiary); margin-left: 4px; }
+  .empty { text-align: center; padding: 60px 20px; color: var(--text-tertiary); font-size: 14px; background: var(--surface); border: 1px dashed var(--border); border-radius: 16px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+  .overlay.open { display: flex; }
+  .modal { background: var(--surface); border-radius: 20px; padding: 28px; width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; }
+  .modal-title { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .modal-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.6; }
+  .paste-box { width: 100%; font-family: var(--font); font-size: 13px; background: var(--bg); border: 1.5px dashed var(--accent-mid); border-radius: 12px; padding: 14px 16px; color: var(--text-primary); outline: none; resize: vertical; min-height: 180px; line-height: 1.7; }
+  .paste-box:focus { border-color: var(--accent); border-style: solid; }
+  .preview-box { margin-top: 16px; background: var(--bg); border-radius: 12px; padding: 14px 16px; font-size: 13px; color: var(--text-secondary); display: none; }
+  .preview-box.show { display: block; }
+  .preview-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-tertiary); margin-bottom: 6px; }
+  .preview-title { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+  .preview-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .preview-tag { font-size: 11px; padding: 2px 8px; border-radius: 20px; background: var(--accent-light); color: var(--accent); }
+  .modal-actions { display: flex; gap: 8px; margin-top: 20px; justify-content: flex-end; }
+  .btn-cancel { font-size: 13px; font-family: var(--font); padding: 9px 20px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer; }
+  .btn-ok { font-size: 13px; font-family: var(--font); padding: 9px 20px; border-radius: 20px; border: none; background: var(--accent); color: #fff; cursor: pointer; font-weight: 500; }
+  .btn-ok:disabled { opacity: 0.4; cursor: not-allowed; }
+  .confirm-modal { background: var(--surface); border-radius: 20px; padding: 28px; width: 100%; max-width: 360px; text-align: center; }
+  .confirm-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .confirm-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6; }
+  .btn-del-confirm { font-size: 13px; font-family: var(--font); padding: 9px 20px; border-radius: 20px; border: none; background: var(--red); color: #fff; cursor: pointer; font-weight: 500; }
+  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #1A1917; color: #fff; font-size: 13px; padding: 11px 22px; border-radius: 20px; opacity: 0; transition: opacity 0.3s; z-index: 300; pointer-events: none; white-space: nowrap; }
+  .toast.show { opacity: 1; }
+  @media (max-width: 600px) {
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .stats-row .stat:last-child { grid-column: span 2; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">insight<span>.</span>note</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('insights')">전체 인사이트</button>
+    <button class="nav-tab" onclick="switchTab('keypoints')">Key Points</button>
+    <button class="nav-tab" onclick="switchTab('tags')">태그</button>
+  </div>
+</nav>
+
+<div class="shell">
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-label">누적 인사이트</div>
+      <div class="stat-num" id="s-total">0</div>
+      <div class="stat-sub">개</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">이번 주 추가</div>
+      <div class="stat-num" id="s-week">0</div>
+      <div class="stat-sub">개</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">다음 Key Point까지</div>
+      <div class="stat-num" id="s-next">5</div>
+      <div class="stat-sub" id="s-next-label">개 남음</div>
+      <div class="progress-track"><div class="progress-fill" id="s-progress" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="panel active" id="panel-insights">
+    <div class="section-header">
+      <div class="section-title">인사이트 목록</div>
+      <button class="add-btn" onclick="openAdd()">+ 인사이트 추가</button>
+    </div>
+    <div class="insight-list" id="insight-list"></div>
+  </div>
+
+  <div class="panel" id="panel-keypoints">
+    <div class="section-header">
+      <div class="section-title">Key Point 정리</div>
+      <button class="add-btn" onclick="openKp()">+ Key Point 추가</button>
+    </div>
+    <div id="kp-list"></div>
+  </div>
+
+  <div class="panel" id="panel-tags">
+    <div class="section-header"><div class="section-title">태그 모아보기</div></div>
+    <div id="tag-cloud" class="tag-cloud"></div>
+  </div>
+</div>
+
+<!-- 추가/수정 모달 -->
+<div class="overlay" id="add-modal">
+  <div class="modal">
+    <div class="modal-title" id="modal-title-text">✏️ 인사이트 추가</div>
+    <div class="modal-sub">Claude가 정리해 준 텍스트를 통째로 붙여넣으세요. 자동으로 인식해서 저장해드려요!</div>
+    <textarea class="paste-box" id="paste-input" placeholder="📋 Claude가 정리해 준 인사이트 블록을 여기에 붙여넣기 하세요
+
+날짜: 2026-06-24
+출처: 검색/학습
+제목: 제목을 입력하세요
+내용: 내용을 입력하세요
+태그: #태그1 #태그2 #태그3" oninput="parsePreview()"></textarea>
+    <div class="preview-box" id="preview-box">
+      <div class="preview-label">인식된 내용</div>
+      <div class="preview-title" id="preview-title"></div>
+      <div id="preview-summary" style="font-size:13px;color:var(--text-secondary);margin-top:4px;"></div>
+      <div class="preview-tags" id="preview-tags"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeAdd()">취소</button>
+      <button class="btn-ok" id="btn-save" onclick="saveInsight()" disabled>저장하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Key Point 추가/수정 모달 -->
+<div class="overlay" id="kp-modal">
+  <div class="modal">
+    <div class="modal-title">✨ Key Point</div>
+    <div class="modal-sub">Claude가 정리해 준 Key Point 텍스트를 통째로 붙여넣으세요.</div>
+    <textarea class="paste-box" id="kp-paste" placeholder="제목: Key Point 제목
+내용: Key Point 내용
+날짜: 2026-06-24
+범위: 1~5" oninput="parseKpPreview()"></textarea>
+    <div class="preview-box" id="kp-preview-box">
+      <div class="preview-label">인식된 내용</div>
+      <div class="preview-title" id="kp-preview-title"></div>
+      <div id="kp-preview-body" style="font-size:13px;color:var(--text-secondary);margin-top:4px;"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeKp()">취소</button>
+      <button class="btn-ok" id="kp-btn-save" onclick="saveKp()" disabled>저장하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 삭제 확인 모달 -->
+<div class="overlay" id="confirm-modal">
+  <div class="confirm-modal">
+    <div class="confirm-title">🗑️ 정말 삭제할까요?</div>
+    <div class="confirm-sub" id="confirm-msg">이 인사이트를 삭제하면<br>복구할 수 없어요.</div>
+    <div class="modal-actions" style="justify-content:center;">
+      <button class="btn-cancel" onclick="closeConfirm()">취소</button>
+      <button class="btn-del-confirm" id="confirm-ok">삭제하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = 'startup-insights-v1';
+let data = { insights: [], keypoints: [] };
+let parsedInsight = null;
+let parsedKp = null;
+let editingId = null;
+let editingKpIdx = null;
+
+function load() {
+  try { const r = localStorage.getItem(KEY); if (r) data = JSON.parse(r); } catch(e) {}
+  render();
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e) {} }
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.nav-tab').forEach((b,i) => b.classList.toggle('active', ['insights','keypoints','tags'][i]===tab));
+  ['insights','keypoints','tags'].forEach(t => document.getElementById('panel-'+t).classList.toggle('active', t===tab));
+}
+
+function render() { renderStats(); renderInsights(); renderKeypoints(); renderTags(); }
+
+function renderStats() {
+  const total = data.insights.length;
+  document.getElementById('s-total').textContent = total;
+  const week = data.insights.filter(i => new Date(i.date) >= new Date(Date.now()-7*864e5)).length;
+  document.getElementById('s-week').textContent = week;
+  const mod = total % 5;
+  const rem = (mod===0 && total>0) ? 0 : 5-mod;
+  document.getElementById('s-next').textContent = rem;
+  document.getElementById('s-next-label').textContent = rem===0 ? '— Key Point 생성됨!' : '개 남음';
+  document.getElementById('s-progress').style.width = ((mod===0&&total>0)?100:mod/5*100)+'%';
+}
+
+function renderInsights() {
+  const el = document.getElementById('insight-list');
+  if (!data.insights.length) { el.innerHTML=`<div class="empty">아직 인사이트가 없어요.<br>오른쪽 상단 버튼으로 추가해보세요! 📥</div>`; return; }
+  el.innerHTML = [...data.insights].reverse().map(item=>`
+    <div class="insight-card">
+      <div class="card-meta">
+        <span class="badge-num">#${String(item.id).padStart(2,'0')}</span>
+        <span class="badge-date">${item.date}</span>
+        ${item.source?`<span class="badge-source">${item.source}</span>`:''}
+      </div>
+      <div class="card-title">${item.title}</div>
+      <div class="card-summary">${item.summary}</div>
+      <div class="card-tags">${item.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="card-actions">
+        <button class="btn-edit" onclick="openEdit(${item.id})">✏️ 수정</button>
+        <button class="btn-del" onclick="confirmDel(${item.id}, 'insight')">🗑️ 삭제</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderKeypoints() {
+  const el = document.getElementById('kp-list');
+  if (!data.keypoints.length) { el.innerHTML=`<div class="empty">인사이트 5개가 쌓이면 Claude가 연결 Key Point를 정리해줘요! ✨</div>`; return; }
+  el.innerHTML = data.keypoints.map((kp,i)=>`
+    <div class="kp-card">
+      <div class="kp-title">${kp.title}</div>
+      <div class="kp-body">${kp.body}</div>
+      <div class="kp-foot">${kp.date} · 인사이트 #${kp.range}</div>
+      <div class="kp-actions">
+        <button class="btn-edit" onclick="openEditKp(${i})">✏️ 수정</button>
+        <button class="btn-del" onclick="confirmDel(${i}, 'kp')">🗑️ 삭제</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderTags() {
+  const el = document.getElementById('tag-cloud');
+  const c = {};
+  data.insights.forEach(i=>i.tags.forEach(t=>{c[t]=(c[t]||0)+1;}));
+  const tags = Object.entries(c).sort((a,b)=>b[1]-a[1]);
+  if (!tags.length) { el.innerHTML=`<div class="empty" style="width:100%">태그가 생기면 여기서 볼 수 있어요 🏷️</div>`; return; }
+  el.innerHTML = tags.map(([t,n])=>`<span class="tag-cloud-item" style="font-size:${12+Math.min(n*2,8)}px">${t}<span class="tag-count">${n}</span></span>`).join('');
+}
+
+// ── 파서 ──
+function parseInsightText(text) {
+  const lines = text.split('\n').map(l=>l.trim()).filter(Boolean);
+  const result = { date: new Date().toISOString().slice(0,10), source:'', title:'', summary:'', tags:[] };
+  const dateLine = lines.find(l=>/날짜|date/i.test(l));
+  if (dateLine) { const m=dateLine.match(/(\d{4}[-./]\d{1,2}[-./]\d{1,2})/); if(m) result.date=m[1].replace(/[./]/g,'-'); }
+  const srcLine = lines.find(l=>/출처|source/i.test(l));
+  if (srcLine) result.source = srcLine.replace(/.*[:：]\s*/,'').trim();
+  const titleLine = lines.find(l=>/^제목|^title/i.test(l));
+  if (titleLine) result.title = titleLine.replace(/^(제목|title)\s*[:：]\s*/i,'').trim();
+  else { const c=lines.find(l=>!/날짜|출처|태그|내용|요약|date|source|tag|summary|키워드|#/i.test(l)&&l.length>2&&l.length<80); if(c) result.title=c.replace(/^[\[#\d\.\s]+/,'').trim(); }
+  const bodyIdx = lines.findIndex(l=>/내용|요약|summary|설명/i.test(l));
+  if (bodyIdx!==-1) {
+    const tagIdx = lines.findIndex(l=>/태그|tag|키워드/i.test(l));
+    const end = tagIdx>bodyIdx ? tagIdx : lines.length;
+    const bodyLines = lines.slice(bodyIdx+1, end).filter(l=>!/날짜|출처|제목/i.test(l));
+    result.summary = bodyLines.join(' ').replace(/^[:：]\s*/,'').trim();
+    if (!result.summary) result.summary = lines[bodyIdx].replace(/^(내용|요약|summary)\s*[:：]\s*/i,'').trim();
+  } else { const ll=lines.find(l=>l.length>40&&!/날짜|출처|제목|태그|#/.test(l)); if(ll) result.summary=ll; }
+  const tagLine = lines.find(l=>/태그|tag|키워드/i.test(l)||l.includes('#'));
+  if (tagLine) {
+    const ts=tagLine.replace(/^(태그|tag|키워드|🔑)\s*[:：]?\s*/i,'');
+    result.tags=ts.match(/#[\w가-힣]+/g)||ts.split(/[,，\s]+/).map(t=>t.trim()).filter(t=>t.startsWith('#'));
+  }
+  if (!result.tags.length) { const all=text.match(/#[\w가-힣]+/g); if(all) result.tags=[...new Set(all)]; }
+  return result;
+}
+
+function parsePreview() {
+  const text = document.getElementById('paste-input').value;
+  const preview = document.getElementById('preview-box');
+  const btn = document.getElementById('btn-save');
+  if (text.trim().length<5) { preview.classList.remove('show'); btn.disabled=true; parsedInsight=null; return; }
+  parsedInsight = parseInsightText(text);
+  document.getElementById('preview-title').textContent = parsedInsight.title||'(제목 인식 중...)';
+  document.getElementById('preview-summary').textContent = parsedInsight.summary ? parsedInsight.summary.slice(0,100)+(parsedInsight.summary.length>100?'...':'') : '';
+  document.getElementById('preview-tags').innerHTML = parsedInsight.tags.map(t=>`<span class="preview-tag">${t}</span>`).join('');
+  preview.classList.add('show');
+  btn.disabled = !parsedInsight.title;
+}
+
+function parseKpPreview() {
+  const text = document.getElementById('kp-paste').value;
+  const preview = document.getElementById('kp-preview-box');
+  const btn = document.getElementById('kp-btn-save');
+  if (text.trim().length<5) { preview.classList.remove('show'); btn.disabled=true; parsedKp=null; return; }
+  const lines = text.split('\n').map(l=>l.trim()).filter(Boolean);
+  parsedKp = { title:'', body:'', date:new Date().toISOString().slice(0,10), range:'' };
+  const tl=lines.find(l=>/^제목|^title/i.test(l));
+  if(tl) parsedKp.title=tl.replace(/^(제목|title)\s*[:：]\s*/i,'').trim(); else parsedKp.title=lines[0];
+  const bl=lines.find(l=>/^내용|^body/i.test(l));
+  if(bl) parsedKp.body=bl.replace(/^(내용|body)\s*[:：]\s*/i,'').trim();
+  else { const ll=lines.find(l=>l.length>20&&l!==parsedKp.title); if(ll) parsedKp.body=ll; }
+  const dl=lines.find(l=>/날짜|date/i.test(l));
+  if(dl){const m=dl.match(/(\d{4}[-./]\d{1,2}[-./]\d{1,2})/);if(m)parsedKp.date=m[1];}
+  const rl=lines.find(l=>/범위|range/i.test(l));
+  if(rl) parsedKp.range=rl.replace(/.*[:：]\s*/,'').trim();
+  document.getElementById('kp-preview-title').textContent=parsedKp.title;
+  document.getElementById('kp-preview-body').textContent=parsedKp.body?parsedKp.body.slice(0,100)+'...':'';
+  preview.classList.add('show');
+  btn.disabled=!parsedKp.title;
+}
+
+// ── 모달 열기/닫기 ──
+function resetAddModal() {
+  document.getElementById('paste-input').value='';
+  document.getElementById('preview-box').classList.remove('show');
+  document.getElementById('btn-save').disabled=true;
+  parsedInsight=null;
+}
+
+function openAdd() {
+  editingId=null;
+  document.getElementById('modal-title-text').textContent='✏️ 인사이트 추가';
+  resetAddModal();
+  document.getElementById('add-modal').classList.add('open');
+}
+
+function openEdit(id) {
+  const item = data.insights.find(i=>i.id===id);
+  if (!item) return;
+  editingId = id;
+  document.getElementById('modal-title-text').textContent='✏️ 인사이트 수정';
+  resetAddModal();
+  // 기존 내용을 텍스트 포맷으로 채워줌
+  document.getElementById('paste-input').value =
+    `날짜: ${item.date}\n출처: ${item.source}\n제목: ${item.title}\n내용: ${item.summary}\n태그: ${item.tags.join(' ')}`;
+  parsePreview();
+  document.getElementById('add-modal').classList.add('open');
+}
+
+function closeAdd() { document.getElementById('add-modal').classList.remove('open'); editingId=null; }
+
+function openKp() {
+  editingKpIdx=null;
+  document.getElementById('kp-paste').value='';
+  document.getElementById('kp-preview-box').classList.remove('show');
+  document.getElementById('kp-btn-save').disabled=true;
+  parsedKp=null;
+  document.getElementById('kp-modal').classList.add('open');
+}
+
+function openEditKp(idx) {
+  const kp = data.keypoints[idx];
+  if (!kp) return;
+  editingKpIdx=idx;
+  document.getElementById('kp-paste').value=`제목: ${kp.title}\n내용: ${kp.body}\n날짜: ${kp.date}\n범위: ${kp.range}`;
+  parseKpPreview();
+  document.getElementById('kp-modal').classList.add('open');
+}
+
+function closeKp() { document.getElementById('kp-modal').classList.remove('open'); editingKpIdx=null; }
+
+// ── 저장 ──
+function saveInsight() {
+  if (!parsedInsight||!parsedInsight.title) { toast('❌ 제목을 인식하지 못했어요.'); return; }
+  if (editingId !== null) {
+    const idx = data.insights.findIndex(i=>i.id===editingId);
+    if (idx!==-1) { data.insights[idx] = { ...data.insights[idx], ...parsedInsight }; }
+    save(); render(); closeAdd();
+    toast('✅ 인사이트가 수정됐어요!');
+  } else {
+    const id = data.insights.length ? Math.max(...data.insights.map(i=>i.id))+1 : 1;
+    data.insights.push({ id, ...parsedInsight });
+    save(); render(); closeAdd();
+    toast('✅ 인사이트 #'+String(id).padStart(2,'0')+' 추가됐어요!');
+    if (data.insights.length%5===0) setTimeout(()=>toast('🎉 5개 달성! Key Point 정리를 요청해보세요!'),2600);
+  }
+}
+
+function saveKp() {
+  if (!parsedKp||!parsedKp.title) { toast('❌ 내용을 인식하지 못했어요.'); return; }
+  if (editingKpIdx !== null) {
+    data.keypoints[editingKpIdx] = parsedKp;
+    save(); render(); closeKp();
+    toast('✅ Key Point가 수정됐어요!');
+  } else {
+    data.keypoints.push(parsedKp);
+    save(); render(); closeKp();
+    toast('✅ Key Point가 저장됐어요!');
+  }
+}
+
+// ── 삭제 ──
+let pendingDel = null;
+function confirmDel(id, type) {
+  pendingDel = { id, type };
+  const item = type==='insight' ? data.insights.find(i=>i.id===id) : data.keypoints[id];
+  document.getElementById('confirm-msg').innerHTML = `<strong>"${item?.title||''}"</strong>을<br>삭제하면 복구할 수 없어요.`;
+  document.getElementById('confirm-modal').classList.add('open');
+}
+function closeConfirm() { document.getElementById('confirm-modal').classList.remove('open'); pendingDel=null; }
+document.getElementById('confirm-ok').onclick = function() {
+  if (!pendingDel) return;
+  if (pendingDel.type==='insight') {
+    data.insights = data.insights.filter(i=>i.id!==pendingDel.id);
+    toast('🗑️ 인사이트가 삭제됐어요.');
+  } else {
+    data.keypoints.splice(pendingDel.id, 1);
+    toast('🗑️ Key Point가 삭제됐어요.');
+  }
+  save(); render(); closeConfirm();
+};
+
+// 오버레이 클릭 닫기
+['add-modal','kp-modal','confirm-modal'].forEach(id => {
+  document.getElementById(id).addEventListener('click', function(e){ if(e.target===this) { if(id==='add-modal') closeAdd(); else if(id==='kp-modal') closeKp(); else closeConfirm(); }});
+});
+
+load();
+</script>
+</body>
+</html>
